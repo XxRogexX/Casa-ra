@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa 3D en realidad aumentada</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.3.1/dist/model-viewer.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f1b);--ink:light-dark(#10201c,#eef6f2);--g:#00463c;--lime:#e6f5c8;--acc:#ff6f59;--mute:light-dark(#4b5c57,#a9bdb6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff;padding:18px 16px 14px}
+h1{font:700 clamp(26px,6vw,40px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 6px}
+header p{margin:0;color:var(--lime);font-size:15px}
+model-viewer{display:block;width:100%;height:62vh;min-height:360px;background:linear-gradient(#cfe3dc,#f3f7f5);--poster-color:transparent}
+#ar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--acc);color:#1a0d0a;border:0;border-radius:999px;font:600 17px Inter,sans-serif;padding:14px 26px;min-height:48px;box-shadow:0 6px 18px #0004;cursor:pointer}
+#ar:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#prog{position:absolute;left:0;top:0;height:4px;background:var(--acc);width:0;transition:width .2s}
+#noar{position:absolute;left:12px;right:12px;bottom:14px;background:#000c;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;text-align:center}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+ol{padding-left:1.3em;margin:0 0 14px}li{margin:6px 0}
+.dims{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.dims div{flex:1 1 120px;border-left:4px solid var(--g);padding:4px 10px}
+.dims b{display:block;font:700 24px "Inter Tight",sans-serif}
+.dims span{color:var(--mute);font-size:14px}
+.mode{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.mode button{flex:1 1 180px;min-height:48px;border:2px solid var(--g);background:transparent;color:var(--ink);border-radius:12px;font:600 15px Inter,sans-serif;cursor:pointer}.mode button[aria-pressed=true]{background:var(--g);color:#fff}.mode button:focus-visible{outline:3px solid var(--acc)}
+#views{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--g);scroll-snap-type:x proximity}#views button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--lime);color:#10201c;font:600 15px Inter,sans-serif;cursor:pointer;scroll-snap-align:start}#views button[aria-pressed=true]{background:var(--acc)}#views button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+small{color:var(--mute)}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+<h1>Casa 3D en realidad aumentada</h1>
+<p>Gira el modelo con un dedo, acércalo con dos. En el celular, toca “Ver en RA”.</p>
+</header>
+<model-viewer id="mv" src="casa_RA.glb" ios-src="casa_RA.usdz" alt="Casa de dos pisos con cimentación, instalaciones y tanque elevado"
+ ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"
+ camera-controls touch-action="pan-y" min-camera-orbit="auto 0deg 0.3m" max-camera-orbit="auto 180deg 45m" interpolation-decay="120" shadow-intensity="1" exposure="1.05"
+ camera-orbit="35deg 70deg 26m" camera-target="0m 4m 0m" field-of-view="45deg">
+ <div id="prog" slot="progress-bar"></div>
+ <button id="ar" slot="ar-button">Ver en RA</button>
+</model-viewer>
+<nav id="views" aria-label="Ir a una parte de la casa"></nav>
+<main>
+<div class="mode" role="group" aria-label="Tamaño en RA">
+<button id="fixed" aria-pressed="true">Tamaño real para recorrerla</button>
+<button id="auto" aria-pressed="false">Maqueta que puedo achicar</button>
+</div>
+<ol>
+<li>Fuera de la RA, usa los botones verdes de arriba para saltar a cada parte de la casa: fachada, puerta, interiores, azotea o cimentación.</li>
+<li>Abre esta página en <b>Chrome</b> en tu celular Android (o Safari en iPhone).</li>
+<li>Toca <b>Ver en RA</b> y apunta la cámara al piso, moviendo el celular despacio hasta que lo detecte.</li>
+<li>Con <b>Tamaño real</b> la casa queda fija al piso a escala 1:1: camina con el celular alrededor de ella y métete por la puerta para recorrerla por dentro. Mejor en un patio, parque o espacio amplio.</li>
+<li>Con <b>Maqueta</b> puedes pellizcar con dos dedos para achicarla y verla sobre una mesa o el piso de tu cuarto.</li>
+</ol>
+<div class="dims">
+<div><b>8,0 m</b><span>de ancho</span></div>
+<div><b>12,8 m</b><span>de largo</span></div>
+<div><b>9,8 m</b><span>de alto con tanque</span></div>
+</div>
+<small>Si el botón no aparece, tu celular necesita “Servicios de Google Play para RA” (ARCore), que se instala gratis desde Play Store.</small>
+</main>
+<script type="module">
+{
+const mv=document.getElementById('mv'),p=document.getElementById('prog');
+mv.addEventListener('progress',e=>{p.style.width=(e.detail.totalProgress*100)+'%';if(e.detail.totalProgress>=1)setTimeout(()=>p.style.opacity=0,300)});
+for(const id of ['fixed','auto'])document.getElementById(id).addEventListener('click',()=>{mv.setAttribute('ar-scale',id);for(const b of document.querySelectorAll('.mode button'))b.setAttribute('aria-pressed',b.id===id)});
+const V=[
+['Vista general','0m 4m 0m','35deg 70deg 26m'],
+['Fachada','0m 3m 6m','0deg 85deg 16m'],
+['Puerta de entrada','-1m 1.3m 6.2m','0deg 88deg 3.5m'],
+['1.er piso adelante','-2m 1.5m 4m','0deg 92deg 0.4m'],
+['1.er piso derecha','2m 1.5m 0m','90deg 92deg 0.4m'],
+['1.er piso atrás','2m 1.5m -4m','180deg 92deg 0.4m'],
+['Escalera','-2.7m 1.5m -0.5m','150deg 60deg 0.4m'],
+['2.º piso adelante','-2m 4.3m 4m','0deg 92deg 0.4m'],
+['2.º piso atrás','2m 4.3m -4m','180deg 92deg 0.4m'],
+['Azotea y tanque','0m 7m 0m','30deg 50deg 12m'],
+['Planta desde arriba','0m 4m 0m','0deg 0deg 24m'],
+['Cimentación','0m -0.2m 0m','30deg 125deg 18m']];
+const nav=document.getElementById('views');
+V.forEach(([n,t,o],i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{mv.autoRotate=false;mv.cameraTarget=t;mv.cameraOrbit=o;for(const x of nav.children)x.setAttribute('aria-pressed',x===b)};nav.appendChild(b)});
+mv.addEventListener('load',()=>{document.body.dataset.loaded='1'});
+mv.addEventListener('error',e=>{document.body.dataset.loaded='error'});
+mv.addEventListener('ar-status',e=>{if(e.detail.status==='failed'){const d=document.createElement('div');d.id='noar';d.textContent='No se pudo abrir la RA aquí. Abre la página en Chrome (no dentro de otra app) e inténtalo de nuevo.';mv.appendChild(d);setTimeout(()=>d.remove(),6000)}});
+}
+</script>
+</body>
+</html>
